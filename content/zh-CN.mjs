@@ -134,8 +134,12 @@ export default {
         body: "端侧选片师开箱即用，无需密钥和账号。想要更丰富的回答，打开 设置 → Cinetta 的大脑，选择 OpenAI 兼容或 Anthropic 服务商，填入 Base URL、模型和 API 密钥。\n\n如果模型不可达，Cinetta 会自动回退到端侧大脑。",
       },
       {
-        title: "可选：接入 S3 或 WebDAV 存储",
-        body: "影片已经放在云存储里？打开 设置 → 远程片库，添加 S3 兼容存储桶或 WebDAV 服务器。Cinetta 会把它扫描进同一个片库，并用分段请求播放视频。\n\n支持 AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList。Google Drive、Dropbox 或 OneDrive 可以先用 `rclone serve webdav` 暴露成 WebDAV，再填入地址。存储凭据只保存在本地数据库，接口不会返回。",
+        title: "可选：接入 S3、WebDAV 或 SFTP 存储",
+        body: "影片已经放在服务器或云存储里？打开 设置 → 远程片库，添加 S3 兼容存储桶、WebDAV 服务器或 SFTP 主机。Cinetta 会把它扫描进同一个片库，并用分段请求播放视频。\n\n支持 AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList，以及通过 SFTP 接入的 Seedbox 和 NAS。Google Drive、Dropbox 或 OneDrive 可以先用 `rclone serve webdav` 暴露成 WebDAV，再填入地址。存储凭据只保存在本地数据库，接口不会返回。",
+      },
+      {
+        title: "合法找片，也把片库填满",
+        body: "每部作品页都有「哪里能看」面板。打开 设置 → 哪里能看 选择国家/地区，即可获得对应地区的 JustWatch 搜索；填入免费的 TMDB API 密钥后，还会显示具体的流媒体、租借和购买平台。\n\n要合法扩充收藏，可以在 Apple TV、Amazon / Prime Video Store、Google TV、Fandango at Home（美国）、Microsoft Movies & TV 等商店租买；订阅 Netflix、Prime Video、Disney+、Max、Hulu、Apple TV+、Paramount+、Peacock、MUBI、The Criterion Channel；用图书馆卡在 Kanopy 或 Hoopla 借片；或看 Tubi、Pluto TV、Plex 等免费广告支持的影片。公共领域电影可在 Internet Archive 和国家档案馆找到。也可以买或借实体碟，在本地法律允许的范围内制作个人副本，或者接入你自己已有的存储。\n\nCinetta 不提供、不托管、不下载也不索引影片，刻意不包含种子、IPTV 或盗版资源索引。各地区可用的平台会变化，请以当地服务为准。",
       },
     ],
     envTitle: "环境变量",

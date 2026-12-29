@@ -135,8 +135,12 @@ export default {
         body: "El conserje local funciona al instante: sin clave ni cuenta. Para respuestas más ricas, abre Ajustes → La mente de Cinetta y elige un proveedor compatible con OpenAI o Anthropic. Añade la URL base, el modelo y la clave API.\n\nSi el modelo no responde, Cinetta vuelve automáticamente a su mente local.",
       },
       {
-        title: "Opcional: añade almacenamiento S3 o WebDAV",
-        body: "¿Ya guardas películas en la nube? Abre Ajustes → Bibliotecas remotas y añade un bucket compatible con S3 o un servidor WebDAV. Cinetta lo escanea en la misma biblioteca y transmite el vídeo con peticiones por rangos.\n\nFunciona con AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist y OpenList. Para Google Drive, Dropbox o OneDrive, expónlo con `rclone serve webdav` y usa esa URL. Las credenciales se guardan en la base de datos local y la API nunca las devuelve.",
+        title: "Opcional: añade almacenamiento S3, WebDAV o SFTP",
+        body: "¿Ya guardas películas en un servidor o en la nube? Abre Ajustes → Bibliotecas remotas y añade un bucket compatible con S3, un servidor WebDAV o un host SFTP. Cinetta lo escanea en la misma biblioteca y transmite el vídeo con peticiones por rangos.\n\nFunciona con AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList, y seedboxes y NAS por SFTP. Para Google Drive, Dropbox o OneDrive, expónlo con `rclone serve webdav` y usa esa URL. Las credenciales se guardan en la base de datos local y la API nunca las devuelve.",
+      },
+      {
+        title: "Encuentra películas legales y llena tu biblioteca",
+        body: "Cada ficha tiene un panel Dónde verlo. Elige tu país en Ajustes → Dónde verlo para buscar en JustWatch de tu región; añade una clave gratuita de TMDB para ver los proveedores exactos de streaming, alquiler y compra.\n\nPara ampliar tu colección legalmente, alquila o compra en Apple TV, Amazon / Prime Video Store, Google TV, Fandango at Home (EE. UU.) o Microsoft Movies & TV; suscríbete a Netflix, Prime Video, Disney+, Max, Hulu, Apple TV+, Paramount+, Peacock, MUBI o The Criterion Channel; toma prestadas películas con Kanopy u Hoopla usando tu tarjeta de biblioteca; o mira servicios gratuitos con anuncios como Tubi, Pluto TV y Plex. Las películas de dominio público están en Internet Archive y archivos nacionales. También puedes comprar o prestar discos y hacer una copia personal donde la ley local lo permita, o conectar el almacenamiento que ya tienes.\n\nCinetta no ofrece, aloja, descarga ni indexa películas, y no incluye índices de torrents, IPTV ni piratería. La disponibilidad varía por país y cambia con el tiempo.",
       },
     ],
     envTitle: "Variables de entorno",

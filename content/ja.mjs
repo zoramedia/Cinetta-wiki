@@ -134,8 +134,12 @@ export default {
         body: "オンデバイスのコンシェルジュは、キーもアカウントもなしですぐ使えます。より豊かな答えが欲しければ、設定 → Cinettaの頭脳 を開き、OpenAI 互換または Anthropic のプロバイダーを選びます。ベースURL、モデル、APIキーを入力してください。\n\nモデルに接続できないときは、オンデバイスの頭脳に自動でフォールバックします。",
       },
       {
-        title: "任意：S3 や WebDAV ストレージを追加",
-        body: "映画をクラウドに置いていますか？設定 → リモートライブラリ を開き、S3 互換バケットまたは WebDAV サーバーを追加します。Cinetta は同じライブラリにスキャンし、レンジリクエストで動画を配信します。\n\nAWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList に対応します。Google Drive、Dropbox、OneDrive は `rclone serve webdav` で WebDAV として公開し、その URL を入力してください。認証情報はローカルデータベースに保存され、API から返されることはありません。",
+        title: "任意：S3・WebDAV・SFTP ストレージを追加",
+        body: "映画をサーバーやクラウドに置いていますか？設定 → リモートライブラリ を開き、S3 互換バケット、WebDAV サーバー、または SFTP ホストを追加します。Cinetta は同じライブラリにスキャンし、レンジリクエストで動画を配信します。\n\nAWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList、そして SFTP 経由のシードボックスや NAS に対応します。Google Drive、Dropbox、OneDrive は `rclone serve webdav` で WebDAV として公開し、その URL を入力してください。認証情報はローカルデータベースに保存され、API から返されることはありません。",
+      },
+      {
+        title: "映画を合法的に見つけ、ライブラリを育てる",
+        body: "すべての作品ページに「どこで観るか」パネルがあります。設定 → どこで観るか で国／地域を選ぶと、その地域向けの JustWatch 検索が使えます。無料の TMDB API キーを追加すると、具体的な配信・レンタル・購入先も表示します。\n\n合法的にコレクションを増やすには、Apple TV、Amazon / Prime Video Store、Google TV、Fandango at Home（米国）、Microsoft Movies & TV などでレンタル・購入する。Netflix、Prime Video、Disney+、Max、Hulu、Apple TV+、Paramount+、Peacock、MUBI、The Criterion Channel を利用する。図書館カードで Kanopy や Hoopla から借りる。Tubi、Pluto TV、Plex などの無料広告付きサービスを観る。パブリックドメイン作品は Internet Archive や各国の映像アーカイブで見つけられます。また、ディスクを購入・貸借して現地の法律が許す範囲で個人コピーを作るか、すでに所有しているストレージを接続することもできます。\n\nCinetta は映画を提供・保管・ダウンロード・検索インデックス化しません。トレント、IPTV、海賊版の索引は意図的に含みません。提供サービスは国や時期によって変わるため、現地の情報を確認してください。",
       },
     ],
     envTitle: "環境変数",
