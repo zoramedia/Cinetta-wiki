@@ -135,7 +135,7 @@ export default {
       },
       {
         title: "可选：接入 S3、WebDAV 或 SFTP 存储",
-        body: "影片已经放在服务器或云存储里？打开 设置 → 远程片库，添加 S3 兼容存储桶、WebDAV 服务器或 SFTP 主机。Cinetta 会把它扫描进同一个片库，并用分段请求播放视频。\n\n支持 AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList，以及通过 SFTP 接入的 Seedbox 和 NAS。Google Drive、Dropbox 和 OneDrive 也可以在设置 → 云盘 OAuth 连接中接入，填入你自己申请的免费 OAuth 应用凭据后点击连接即可；仍可选择用 `rclone serve webdav` 暴露成 WebDAV。存储凭据和 OAuth 令牌只保存在本地数据库，接口不会返回。",
+        body: "影片已经放在服务器或云存储里？打开 设置 → 存储 → 远程片库，添加 S3 兼容存储桶、WebDAV 服务器或 SFTP 主机。Cinetta 会把它扫描进同一个片库，并用分段请求播放视频。\n\n支持 AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList，以及通过 SFTP 接入的 Seedbox 和 NAS。Google Drive、Dropbox 和 OneDrive 也可以在设置 → 存储 → 云盘 OAuth 连接中接入，填入你自己申请的免费 OAuth 应用凭据后点击连接即可；仍可选择用 `rclone serve webdav` 暴露成 WebDAV。存储凭据和 OAuth 令牌只保存在本地数据库，接口不会返回。",
       },
     ],
     envTitle: "环境变量",

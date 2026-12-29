@@ -136,7 +136,7 @@ export default {
       },
       {
         title: "Opcional: añade almacenamiento S3, WebDAV o SFTP",
-        body: "¿Ya guardas películas en un servidor o en la nube? Abre Ajustes → Bibliotecas remotas y añade un bucket compatible con S3, un servidor WebDAV o un host SFTP. Cinetta lo escanea en la misma biblioteca y transmite el vídeo con peticiones por rangos.\n\nFunciona con AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList, y seedboxes y NAS por SFTP. Google Drive, Dropbox y OneDrive también se pueden conectar de forma nativa en Ajustes → Nubes con OAuth tras añadir tus propias credenciales gratuitas de una app OAuth. También puedes exponerlos con `rclone serve webdav`. Las credenciales y los tokens OAuth se guardan en la base local y la API nunca los devuelve.",
+        body: "¿Ya guardas películas en un servidor o en la nube? Abre Ajustes → Almacenamiento → Bibliotecas remotas y añade un bucket compatible con S3, un servidor WebDAV o un host SFTP. Cinetta lo escanea en la misma biblioteca y transmite el vídeo con peticiones por rangos.\n\nFunciona con AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList, y seedboxes y NAS por SFTP. Google Drive, Dropbox y OneDrive también se pueden conectar de forma nativa en Ajustes → Almacenamiento → Nubes con OAuth tras añadir tus propias credenciales gratuitas de una app OAuth. También puedes exponerlos con `rclone serve webdav`. Las credenciales y los tokens OAuth se guardan en la base local y la API nunca los devuelve.",
       },
     ],
     envTitle: "Variables de entorno",

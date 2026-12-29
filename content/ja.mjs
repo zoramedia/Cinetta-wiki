@@ -135,7 +135,7 @@ export default {
       },
       {
         title: "任意：S3・WebDAV・SFTP ストレージを追加",
-        body: "映画をサーバーやクラウドに置いていますか？設定 → リモートライブラリ を開き、S3 互換バケット、WebDAV サーバー、または SFTP ホストを追加します。Cinetta は同じライブラリにスキャンし、レンジリクエストで動画を配信します。\n\nAWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList、そして SFTP 経由のシードボックスや NAS に対応します。Google Drive、Dropbox、OneDrive は、自分で取得した無料の OAuth アプリ認証情報を入力し、設定 → クラウドドライブ（OAuth）からネイティブ接続することもできます。`rclone serve webdav` で WebDAV として公開する方法も使えます。認証情報と OAuth トークンはローカルデータベースに保存され、API から返されることはありません。",
+        body: "映画をサーバーやクラウドに置いていますか？設定 → ストレージ → リモートライブラリ を開き、S3 互換バケット、WebDAV サーバー、または SFTP ホストを追加します。Cinetta は同じライブラリにスキャンし、レンジリクエストで動画を配信します。\n\nAWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList、そして SFTP 経由のシードボックスや NAS に対応します。Google Drive、Dropbox、OneDrive は、自分で取得した無料の OAuth アプリ認証情報を入力し、設定 → ストレージ → クラウドドライブ（OAuth）からネイティブ接続することもできます。`rclone serve webdav` で WebDAV として公開する方法も使えます。認証情報と OAuth トークンはローカルデータベースに保存され、API から返されることはありません。",
       },
     ],
     envTitle: "環境変数",
