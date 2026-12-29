@@ -87,15 +87,7 @@ volumes:
         <div class="guide-step__num">04</div>
         <div class="guide-step__body">
           <h2>Optional: S3-, WebDAV- oder SFTP-Speicher hinzufügen</h2>
-          <p>Deine Filme liegen schon auf einem Server oder in der Cloud? Öffne Einstellungen → Remote-Bibliotheken und füge einen S3-kompatiblen Bucket, einen WebDAV-Server oder einen SFTP-Host hinzu. Cinetta scannt ihn in dieselbe Bibliothek und streamt Videos per Range-Request.</p><p>Funktioniert mit AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList sowie Seedboxen und NAS per SFTP. Google Drive, Dropbox oder OneDrive kannst du mit <code>rclone serve webdav</code> als WebDAV bereitstellen und diese URL eintragen. Zugangsdaten bleiben in der lokalen Datenbank und werden nie von der API zurückgegeben.</p>
-          
-        </div>
-      </section>
-      <section class="guide-step" id="step-5">
-        <div class="guide-step__num">05</div>
-        <div class="guide-step__body">
-          <h2>Filme legal finden und die Bibliothek füllen</h2>
-          <p>Jede Titelseite hat einen Wo anschauen-Bereich. Wähle unter Einstellungen → Wo anschauen dein Land für eine regionale JustWatch-Suche; mit einem kostenlosen TMDB-Schlüssel erscheinen die genauen Streaming-, Leih- und Kaufanbieter.</p><p>Um deine Sammlung legal zu erweitern, leihe oder kaufe bei Apple TV, Amazon / Prime Video Store, Google TV, Fandango at Home (USA) oder Microsoft Movies &amp; TV; abonniere Netflix, Prime Video, Disney+, Max, Hulu, Apple TV+, Paramount+, Peacock, MUBI oder The Criterion Channel; leih dir Filme mit deinem Bibliotheksausweis über Kanopy oder Hoopla; oder schau kostenlose werbefinanzierte Dienste wie Tubi, Pluto TV und Plex. Gemeinfreie Filme findest du im Internet Archive und in nationalen Archiven. Du kannst auch Discs kaufen oder ausleihen und, wo das lokale Gesetz es erlaubt, eine persönliche Kopie anfertigen, oder bereits eigenen Speicher verbinden.</p><p>Cinetta stellt keine Filme bereit, hostet, lädt oder indexiert sie nicht und enthält bewusst keine Torrent-, IPTV- oder Piraterie-Indexer. Die Verfügbarkeit variiert je nach Land und ändert sich im Laufe der Zeit.</p>
+          <p>Deine Filme liegen schon auf einem Server oder in der Cloud? Öffne Einstellungen → Remote-Bibliotheken und füge einen S3-kompatiblen Bucket, einen WebDAV-Server oder einen SFTP-Host hinzu. Cinetta scannt ihn in dieselbe Bibliothek und streamt Videos per Range-Request.</p><p>Funktioniert mit AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList sowie Seedboxen und NAS per SFTP. Google Drive, Dropbox und OneDrive kannst du auch nativ unter Einstellungen → Cloud-Laufwerke per OAuth verbinden, nachdem du eigene kostenlose OAuth-App-Zugangsdaten hinterlegt hast. Alternativ kannst du sie weiterhin mit <code>rclone serve webdav</code> bereitstellen. Zugangsdaten und OAuth-Tokens bleiben in der lokalen Datenbank und werden nie von der API zurückgegeben.</p>
           
         </div>
       </section>
