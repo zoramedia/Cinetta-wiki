@@ -86,8 +86,16 @@ volumes:
       <section class="guide-step" id="step-4">
         <div class="guide-step__num">04</div>
         <div class="guide-step__body">
-          <h2>Optional: add S3 or WebDAV storage</h2>
-          <p>Already keep films in cloud storage? Open Settings → Remote libraries and add an S3-compatible bucket or a WebDAV server. Cinetta scans it into the same library and streams video with range requests.</p><p>Works with AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist and OpenList. For Google Drive, Dropbox or OneDrive, expose it with <code>rclone serve webdav</code> and use that URL. Storage credentials stay in your local database and are never returned by the API.</p>
+          <h2>Optional: add S3, WebDAV or SFTP storage</h2>
+          <p>Already keep films on a server or in cloud storage? Open Settings → Remote libraries and add an S3-compatible bucket, a WebDAV server or an SFTP host. Cinetta scans it into the same library and streams video with range requests.</p><p>Works with AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist, OpenList, seedboxes and NAS over SFTP. For Google Drive, Dropbox or OneDrive, expose it with <code>rclone serve webdav</code> and use that URL. Storage credentials stay in your local database and are never returned by the API.</p>
+          
+        </div>
+      </section>
+      <section class="guide-step" id="step-5">
+        <div class="guide-step__num">05</div>
+        <div class="guide-step__body">
+          <h2>Find films legally — and fill your library</h2>
+          <p>Every title page has a Where to watch panel. Choose your country in Settings → Where to watch to get a regional JustWatch search; add a free TMDB API key there to show exact streaming, rent and buy providers.</p><p>To build your own collection legally, rent or buy from stores such as Apple TV, Amazon / Prime Video Store, Google TV, Fandango at Home (US) and Microsoft Movies &amp; TV; subscribe to Netflix, Prime Video, Disney+, Max, Hulu, Apple TV+, Paramount+, Peacock, MUBI or The Criterion Channel; borrow films with Kanopy or Hoopla using a library card; or watch free ad-supported services such as Tubi, Pluto TV and Plex. Public-domain films are on the Internet Archive and national archives. You can also buy or borrow discs and make a personal copy where local law allows, or connect storage you already own.</p><p>Cinetta does not supply, host, download or index films — and deliberately has no torrent, IPTV or piracy indexers. Availability varies by country and changes over time.</p>
           
         </div>
       </section>
