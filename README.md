@@ -2,6 +2,8 @@
 
 The multilingual home and quick-start guide for **Cinetta — your own little cinema.**
 
+**Live wiki:** https://zoramedia.github.io/Cinetta-wiki/
+
 This is a tiny, dependency-free static site. Six complete locales, two pages each:
 
 | Page | URL |
@@ -32,10 +34,12 @@ assets/style.css       the shared visual system
 assets/fonts/          self-hosted Fraunces + Geist (latin subsets)
 assets/screens/        real screenshots of the Cinetta app
 favicon.svg            brand mark
-.github/workflows/pages.yml   GitHub Pages build + deploy
+.github/workflows/pages.yml   build main and publish the result to the gh-pages branch
 ```
 
 The builder emits fully static HTML with relative links, so the same output works on GitHub Pages under `/Cinetta-wiki/`, at a domain root, or inside the local wiki container.
+
+GitHub Pages publishes from the `gh-pages` branch (the built `dist/` contents). The workflow needs a repository secret named `PAGES_PUSH_TOKEN` with push access, so its push to `gh-pages` triggers the standard Pages build.
 
 ### Links
 
