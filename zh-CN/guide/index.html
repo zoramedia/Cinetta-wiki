@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从零到电影之夜。 — Cinetta</title>
+  <meta name="description" content="Cinetta 只有一只小容器。你只需要 Docker、一个装满电影的文件夹，以及五分钟。">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta property="og:title" content="从零到电影之夜。 — Cinetta">
+  <meta property="og:description" content="Cinetta 只有一只小容器。你只需要 Docker、一个装满电影的文件夹，以及五分钟。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screens/home.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="alternate" hreflang="x-default" href="../../en/">
+  <link rel="alternate" hreflang="en" href="../../en/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="../../zh-CN/guide/">
+  <link rel="alternate" hreflang="ja" href="../../ja/guide/">
+  <link rel="alternate" hreflang="es" href="../../es/guide/">
+  <link rel="alternate" hreflang="fr" href="../../fr/guide/">
+  <link rel="alternate" hreflang="de" href="../../de/guide/">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../" aria-label="Cinetta home">
+        <svg class="brand__mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 32.5c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" fill="none" stroke="#f4ede1" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="38" r="3.2" fill="#f4ede1"/></svg>
+        <span class="brand__word">cinetta</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">首页</a>
+        <a href="./" class="active" aria-current="page">快速开始</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a class="btn btn--small btn--amber nav__app" href="http://192.168.3.88:3100/">打开 Cinetta</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="guide-hero">
+      <div class="wrap">
+        <a class="back-link" href="../">← 首页</a>
+        <div class="eyebrow">快速开始</div>
+        <h1>从零到电影之夜。</h1>
+        <p class="lead">Cinetta 只有一只小容器。你只需要 Docker、一个装满电影的文件夹，以及五分钟。</p>
+      </div>
+    </section>
+    <div class="wrap guide-layout">
+      <article class="guide-main">
+        <section class="guide-step" id="step-1">
+        <div class="guide-step__num">01</div>
+        <div class="guide-step__body">
+          <h2>保存编排文件</h2>
+          <p>把这份 <code>docker-compose.yml</code> 放在片库旁边。修改媒体路径，并设置你自己的访问密码。</p>
+          <pre class="code"><code>services:
+  cinetta:
+    image: pengnanke/cinetta:latest
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      CINETTA_ADMIN_PASSWORD: &quot;choose-a-strong-passcode&quot;
+    volumes:
+      - cinetta-data:/data
+      - /path/to/your/movies:/media:ro
+    restart: unless-stopped
+
+volumes:
+  cinetta-data:</code></pre>
+        </div>
+      </section>
+      <section class="guide-step" id="step-2">
+        <div class="guide-step__num">02</div>
+        <div class="guide-step__body">
+          <h2>启动，然后打开你的影院</h2>
+          <p>运行 <code>docker compose up -d</code>，然后访问 http://localhost:3000。Cinetta 启动时会自动扫描 /media，之后随时按「扫描片库」即可。</p><p>文件名乱一点没关系：Arrival (2016).mp4、Severance.S01E03.1080p.mkv 和 The Quiet Orbit (2024).webm 都能识别。</p>
+          
+        </div>
+      </section>
+      <section class="guide-step" id="step-3">
+        <div class="guide-step__num">03</div>
+        <div class="guide-step__body">
+          <h2>连接模型——仅在你需要时</h2>
+          <p>端侧选片师开箱即用，无需密钥和账号。想要更丰富的回答，打开 设置 → Cinetta 的大脑，选择 OpenAI 兼容或 Anthropic 服务商，填入 Base URL、模型和 API 密钥。</p><p>如果模型不可达，Cinetta 会自动回退到端侧大脑。</p>
+          
+        </div>
+      </section>
+        <section class="guide-block" id="environment">
+          <h2>环境变量</h2>
+          <p>在 docker-compose.yml 或终端环境里设置这些变量。</p>
+          <div class="table-wrap">
+            <table class="env-table">
+              <tbody>
+          <tr><th scope="row"><code>CINETTA_ADMIN_PASSWORD</code></th><td>首次启动时设置家庭访问密码。</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_PATH</code></th><td>随附编排文件挂载到 /media 的主机文件夹。</td></tr>
+          <tr><th scope="row"><code>CINETTA_PORT</code></th><td>应用在主机上的端口（默认 3000）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_DIRS</code></th><td>容器内要扫描的文件夹（默认 /media）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_DATA_DIR</code></th><td>Cinetta 的 SQLite 数据库存放位置（默认 /data）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_WIKI_URL</code></th><td>本指南的网址，用于设置页里的链接。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_PROVIDER</code></th><td>local、openai 或 anthropic——默认 local。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_BASE_URL</code></th><td>远程模型的 API 基础地址。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_MODEL</code></th><td>远程模型的模型 ID。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_API_KEY</code></th><td>远程模型的密钥，只保存在你的服务器上。</td></tr>
+          <tr><th scope="row"><code>CINETTA_COOKIE_SECURE</code></th><td>通过 HTTPS 提供服务时设为 1。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="guide-block" id="good-to-know">
+          <h2>值得知道的事</h2>
+          <ul class="tips">
+        <li>Cinetta 从不修改你的片库。记得备份 `cinetta-data` 卷，以保留成员档案、想看清单和观看进度。</li>
+        <li>浏览器里最稳妥的格式是 MP4（H.264/AAC）。MKV、HEVC 以及部分音轨能否播放，取决于浏览器的解码能力。</li>
+        <li>如果要在家庭网络之外访问，请把 Cinetta 放在 HTTPS 后面，并设置 CINETTA_COOKIE_SECURE=1。</li>
+        <li>路线图：转码、更丰富的元数据、原生电视与手机外壳、云盘连接器。</li>
+          </ul>
+        </section>
+        <section class="guide-block guide-help">
+          <h2>需要帮助？</h2>
+          <p>源码、问题反馈和版本发布都在 GitHub。欢迎提交 PR 和翻译。</p>
+          <div class="hero__actions">
+            <a class="btn btn--amber" href="http://192.168.3.88:3100/">打开 Cinetta <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/zoramedia/Cinetta" rel="noopener">在 GitHub 查看源码</a>
+          </div>
+        </section>
+      </article>
+      <aside class="guide-aside">
+        <div class="aside-card">
+          <div class="aside-card__label">Docker Hub</div>
+          <code>pengnanke/cinetta:latest</code>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card__label">GitHub</div>
+          <a href="https://github.com/zoramedia/Cinetta" rel="noopener">zoramedia/Cinetta ↗</a>
+          <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">hub.docker.com/r/pengnanke/cinetta ↗</a>
+          <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">zoramedia/Cinetta-wiki ↗</a>
+        </div>
+        <div class="aside-shot">
+          <img src="../../assets/screens/title.png" alt="Cinetta title page" width="1440" height="900" loading="lazy">
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <div class="footer__brand">cinetta</div>
+        <p class="footer__tagline">属于你的小影院。</p>
+        <p class="footer__note">自托管，隐私优先。无遥测、无账号、无订阅。</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="./">快速开始</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">Docker Hub</a>
+        <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">Cinetta Wiki</a>
+      </nav>
+      <div class="langs" aria-label="Language"><a href="../../en/guide/" lang="en">English</a><a href="../../zh-CN/guide/" class="current" aria-current="page" lang="zh-CN">简体中文</a><a href="../../ja/guide/" lang="ja">日本語</a><a href="../../es/guide/" lang="es">Español</a><a href="../../fr/guide/" lang="fr">Français</a><a href="../../de/guide/" lang="de">Deutsch</a></div>
+    </div>
+    <div class="wrap footer__legal">MIT License · Cinetta 2026</div>
+  </footer>
+</body>
+</html>

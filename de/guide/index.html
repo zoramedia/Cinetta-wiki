@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Von null zum Filmabend. — Cinetta</title>
+  <meta name="description" content="Cinetta ist ein einziger kleiner Container. Du brauchst Docker, einen Ordner voller Filme und fünf Minuten.">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta property="og:title" content="Von null zum Filmabend. — Cinetta">
+  <meta property="og:description" content="Cinetta ist ein einziger kleiner Container. Du brauchst Docker, einen Ordner voller Filme und fünf Minuten.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screens/home.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="alternate" hreflang="x-default" href="../../en/">
+  <link rel="alternate" hreflang="en" href="../../en/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="../../zh-CN/guide/">
+  <link rel="alternate" hreflang="ja" href="../../ja/guide/">
+  <link rel="alternate" hreflang="es" href="../../es/guide/">
+  <link rel="alternate" hreflang="fr" href="../../fr/guide/">
+  <link rel="alternate" hreflang="de" href="../../de/guide/">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../" aria-label="Cinetta home">
+        <svg class="brand__mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 32.5c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" fill="none" stroke="#f4ede1" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="38" r="3.2" fill="#f4ede1"/></svg>
+        <span class="brand__word">cinetta</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Start</a>
+        <a href="./" class="active" aria-current="page">Schnellstart</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a class="btn btn--small btn--amber nav__app" href="http://192.168.3.88:3100/">Cinetta öffnen</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="guide-hero">
+      <div class="wrap">
+        <a class="back-link" href="../">← Start</a>
+        <div class="eyebrow">Schnellstart</div>
+        <h1>Von null zum Filmabend.</h1>
+        <p class="lead">Cinetta ist ein einziger kleiner Container. Du brauchst Docker, einen Ordner voller Filme und fünf Minuten.</p>
+      </div>
+    </section>
+    <div class="wrap guide-layout">
+      <article class="guide-main">
+        <section class="guide-step" id="step-1">
+        <div class="guide-step__num">01</div>
+        <div class="guide-step__body">
+          <h2>Compose-Datei speichern</h2>
+          <p>Lege diese <code>docker-compose.yml</code> neben deine Bibliothek. Ändere den Medienpfad und wähle deinen eigenen Zugangscode.</p>
+          <pre class="code"><code>services:
+  cinetta:
+    image: pengnanke/cinetta:latest
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      CINETTA_ADMIN_PASSWORD: &quot;choose-a-strong-passcode&quot;
+    volumes:
+      - cinetta-data:/data
+      - /path/to/your/movies:/media:ro
+    restart: unless-stopped
+
+volumes:
+  cinetta-data:</code></pre>
+        </div>
+      </section>
+      <section class="guide-step" id="step-2">
+        <div class="guide-step__num">02</div>
+        <div class="guide-step__body">
+          <h2>Starten und dein Kino öffnen</h2>
+          <p>Führe <code>docker compose up -d</code> aus und öffne http://localhost:3000. Cinetta scannt /media beim Start und jedes Mal, wenn du auf Bibliothek scannen drückst.</p><p>Unordentliche Namen sind kein Problem: Arrival (2016).mp4, Severance.S01E03.1080p.mkv und The Quiet Orbit (2024).webm funktionieren alle.</p>
+          
+        </div>
+      </section>
+      <section class="guide-step" id="step-3">
+        <div class="guide-step__num">03</div>
+        <div class="guide-step__body">
+          <h2>Ein Modell verbinden — nur wenn du willst</h2>
+          <p>Der Concierge auf dem Gerät funktioniert sofort: kein Schlüssel, kein Konto. Für reichere Antworten öffne Einstellungen → Cinetta denkt und wähle einen OpenAI-kompatiblen oder Anthropic-Anbieter. Trage Basis-URL, Modell und API-Schlüssel ein.</p><p>Ist das Modell nicht erreichbar, fällt Cinetta automatisch auf sein lokales Gehirn zurück.</p>
+          
+        </div>
+      </section>
+        <section class="guide-block" id="environment">
+          <h2>Umgebungsvariablen</h2>
+          <p>Setze sie in der docker-compose.yml oder in deiner Shell.</p>
+          <div class="table-wrap">
+            <table class="env-table">
+              <tbody>
+          <tr><th scope="row"><code>CINETTA_ADMIN_PASSWORD</code></th><td>Legt den Haushalts-Zugangscode beim ersten Start fest.</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_PATH</code></th><td>Host-Ordner, den die mitgelieferte Compose-Datei auf /media einbindet.</td></tr>
+          <tr><th scope="row"><code>CINETTA_PORT</code></th><td>Host-Port für die App (Standard 3000).</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_DIRS</code></th><td>Ordner im Container, die gescannt werden (Standard /media).</td></tr>
+          <tr><th scope="row"><code>CINETTA_DATA_DIR</code></th><td>Speicherort der SQLite-Datenbank von Cinetta (Standard /data).</td></tr>
+          <tr><th scope="row"><code>CINETTA_WIKI_URL</code></th><td>Basis-URL dieses Leitfadens, für den Link in den Einstellungen.</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_PROVIDER</code></th><td>local, openai oder anthropic — Standard ist local.</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_BASE_URL</code></th><td>API-Basis-URL für ein Remote-Modell.</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_MODEL</code></th><td>Modell-ID für ein Remote-Modell.</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_API_KEY</code></th><td>Schlüssel für das Remote-Modell. Wird nur auf deinem Server gespeichert.</td></tr>
+          <tr><th scope="row"><code>CINETTA_COOKIE_SECURE</code></th><td>Auf 1 setzen, wenn Cinetta über HTTPS läuft.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="guide-block" id="good-to-know">
+          <h2>Gut zu wissen</h2>
+          <ul class="tips">
+        <li>Cinetta verändert nie deine Bibliothek. Sichere das Volume `cinetta-data`, um Profile, Merklisten und Fortschritt zu behalten.</li>
+        <li>MP4 mit H.264/AAC ist in Browsern am zuverlässigsten. MKV, HEVC und manche Tonspuren hängen von den Codecs deines Browsers ab.</li>
+        <li>Wenn du Cinetta außerhalb deines Heimnetzes öffnest, stell es hinter HTTPS und setze CINETTA_COOKIE_SECURE=1.</li>
+        <li>Auf der Roadmap: Transkodierung, reichere Metadaten, native TV- und Handy-Apps, Cloud-Speicher-Anbindungen.</li>
+          </ul>
+        </section>
+        <section class="guide-block guide-help">
+          <h2>Brauchst du Hilfe?</h2>
+          <p>Quellcode, Issues und Releases findest du auf GitHub. Pull Requests und Übersetzungen sind willkommen.</p>
+          <div class="hero__actions">
+            <a class="btn btn--amber" href="http://192.168.3.88:3100/">Cinetta öffnen <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/zoramedia/Cinetta" rel="noopener">Quellcode auf GitHub ansehen</a>
+          </div>
+        </section>
+      </article>
+      <aside class="guide-aside">
+        <div class="aside-card">
+          <div class="aside-card__label">Docker Hub</div>
+          <code>pengnanke/cinetta:latest</code>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card__label">GitHub</div>
+          <a href="https://github.com/zoramedia/Cinetta" rel="noopener">zoramedia/Cinetta ↗</a>
+          <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">hub.docker.com/r/pengnanke/cinetta ↗</a>
+          <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">zoramedia/Cinetta-wiki ↗</a>
+        </div>
+        <div class="aside-shot">
+          <img src="../../assets/screens/title.png" alt="Cinetta title page" width="1440" height="900" loading="lazy">
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <div class="footer__brand">cinetta</div>
+        <p class="footer__tagline">Dein eigenes kleines Kino.</p>
+        <p class="footer__note">Selbst gehostet, privat von Grund auf. Keine Telemetrie, kein Konto, kein Abo.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="./">Schnellstart</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">Docker Hub</a>
+        <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">Cinetta Wiki</a>
+      </nav>
+      <div class="langs" aria-label="Language"><a href="../../en/guide/" lang="en">English</a><a href="../../zh-CN/guide/" lang="zh-CN">简体中文</a><a href="../../ja/guide/" lang="ja">日本語</a><a href="../../es/guide/" lang="es">Español</a><a href="../../fr/guide/" lang="fr">Français</a><a href="../../de/guide/" class="current" aria-current="page" lang="de">Deutsch</a></div>
+    </div>
+    <div class="wrap footer__legal">MIT License · Cinetta 2026</div>
+  </footer>
+</body>
+</html>

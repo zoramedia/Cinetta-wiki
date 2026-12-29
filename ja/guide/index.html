@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゼロから映画の夜へ。 — Cinetta</title>
+  <meta name="description" content="Cinetta は小さなコンテナひとつ。必要なのは Docker、映画のフォルダ、そして5分だけです。">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta property="og:title" content="ゼロから映画の夜へ。 — Cinetta">
+  <meta property="og:description" content="Cinetta は小さなコンテナひとつ。必要なのは Docker、映画のフォルダ、そして5分だけです。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screens/home.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="alternate" hreflang="x-default" href="../../en/">
+  <link rel="alternate" hreflang="en" href="../../en/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="../../zh-CN/guide/">
+  <link rel="alternate" hreflang="ja" href="../../ja/guide/">
+  <link rel="alternate" hreflang="es" href="../../es/guide/">
+  <link rel="alternate" hreflang="fr" href="../../fr/guide/">
+  <link rel="alternate" hreflang="de" href="../../de/guide/">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../" aria-label="Cinetta home">
+        <svg class="brand__mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 32.5c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" fill="none" stroke="#f4ede1" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="38" r="3.2" fill="#f4ede1"/></svg>
+        <span class="brand__word">cinetta</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">ホーム</a>
+        <a href="./" class="active" aria-current="page">クイックスタート</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a class="btn btn--small btn--amber nav__app" href="http://192.168.3.88:3100/">Cinetta を開く</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="guide-hero">
+      <div class="wrap">
+        <a class="back-link" href="../">← ホーム</a>
+        <div class="eyebrow">クイックスタート</div>
+        <h1>ゼロから映画の夜へ。</h1>
+        <p class="lead">Cinetta は小さなコンテナひとつ。必要なのは Docker、映画のフォルダ、そして5分だけです。</p>
+      </div>
+    </section>
+    <div class="wrap guide-layout">
+      <article class="guide-main">
+        <section class="guide-step" id="step-1">
+        <div class="guide-step__num">01</div>
+        <div class="guide-step__body">
+          <h2>Compose ファイルを保存</h2>
+          <p>この <code>docker-compose.yml</code> をライブラリのそばに置きます。メディアのパスを変え、自分のパスコードを決めてください。</p>
+          <pre class="code"><code>services:
+  cinetta:
+    image: pengnanke/cinetta:latest
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      CINETTA_ADMIN_PASSWORD: &quot;choose-a-strong-passcode&quot;
+    volumes:
+      - cinetta-data:/data
+      - /path/to/your/movies:/media:ro
+    restart: unless-stopped
+
+volumes:
+  cinetta-data:</code></pre>
+        </div>
+      </section>
+      <section class="guide-step" id="step-2">
+        <div class="guide-step__num">02</div>
+        <div class="guide-step__body">
+          <h2>起動して、映画館を開く</h2>
+          <p><code>docker compose up -d</code> を実行し、http://localhost:3000 を開きます。起動時に /media が自動でスキャンされ、以降は「ライブラリをスキャン」を押すたびに更新されます。</p><p>ファイル名が乱れていても大丈夫。Arrival (2016).mp4、Severance.S01E03.1080p.mkv、The Quiet Orbit (2024).webm はすべて認識できます。</p>
+          
+        </div>
+      </section>
+      <section class="guide-step" id="step-3">
+        <div class="guide-step__num">03</div>
+        <div class="guide-step__body">
+          <h2>モデルをつなぐ——必要なら</h2>
+          <p>オンデバイスのコンシェルジュは、キーもアカウントもなしですぐ使えます。より豊かな答えが欲しければ、設定 → Cinettaの頭脳 を開き、OpenAI 互換または Anthropic のプロバイダーを選びます。ベースURL、モデル、APIキーを入力してください。</p><p>モデルに接続できないときは、オンデバイスの頭脳に自動でフォールバックします。</p>
+          
+        </div>
+      </section>
+        <section class="guide-block" id="environment">
+          <h2>環境変数</h2>
+          <p>docker-compose.yml またはシェルで設定します。</p>
+          <div class="table-wrap">
+            <table class="env-table">
+              <tbody>
+          <tr><th scope="row"><code>CINETTA_ADMIN_PASSWORD</code></th><td>初回起動時の世帯パスコードを設定します。</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_PATH</code></th><td>同梱の compose ファイルが /media にマウントするホスト側フォルダ。</td></tr>
+          <tr><th scope="row"><code>CINETTA_PORT</code></th><td>アプリのホストポート（既定 3000）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_MEDIA_DIRS</code></th><td>コンテナ内でスキャンするフォルダ（既定 /media）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_DATA_DIR</code></th><td>Cinetta の SQLite データベースの保存先（既定 /data）。</td></tr>
+          <tr><th scope="row"><code>CINETTA_WIKI_URL</code></th><td>このガイドのベースURL。設定画面のリンクに使われます。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_PROVIDER</code></th><td>local、openai、anthropic のいずれか。既定は local。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_BASE_URL</code></th><td>リモートモデルの API ベースURL。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_MODEL</code></th><td>リモートモデルのモデルID。</td></tr>
+          <tr><th scope="row"><code>CINETTA_LLM_API_KEY</code></th><td>リモートモデルのキー。あなたのサーバーにだけ保存されます。</td></tr>
+          <tr><th scope="row"><code>CINETTA_COOKIE_SECURE</code></th><td>HTTPS で提供する場合は 1 に設定します。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="guide-block" id="good-to-know">
+          <h2>知っておくと便利なこと</h2>
+          <ul class="tips">
+        <li>Cinetta はライブラリを書き換えません。プロフィールやウォッチリスト、進捗を残すには `cinetta-data` ボリュームをバックアップしましょう。</li>
+        <li>ブラウザで最も確実なのは MP4（H.264/AAC）です。MKV、HEVC、一部の音声トラックはブラウザのコーデック次第です。</li>
+        <li>自宅ネットワークの外から使うなら Cinetta を HTTPS の背後に置き、CINETTA_COOKIE_SECURE=1 を設定してください。</li>
+        <li>ロードマップ：トランスコード、より豊かなメタデータ、ネイティブのテレビ・モバイルアプリ、クラウドドライブ連携。</li>
+          </ul>
+        </section>
+        <section class="guide-block guide-help">
+          <h2>お困りですか？</h2>
+          <p>ソース、Issue、リリースは GitHub にあります。プルリクエストと翻訳も歓迎です。</p>
+          <div class="hero__actions">
+            <a class="btn btn--amber" href="http://192.168.3.88:3100/">Cinetta を開く <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub でソースを見る</a>
+          </div>
+        </section>
+      </article>
+      <aside class="guide-aside">
+        <div class="aside-card">
+          <div class="aside-card__label">Docker Hub</div>
+          <code>pengnanke/cinetta:latest</code>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card__label">GitHub</div>
+          <a href="https://github.com/zoramedia/Cinetta" rel="noopener">zoramedia/Cinetta ↗</a>
+          <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">hub.docker.com/r/pengnanke/cinetta ↗</a>
+          <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">zoramedia/Cinetta-wiki ↗</a>
+        </div>
+        <div class="aside-shot">
+          <img src="../../assets/screens/title.png" alt="Cinetta title page" width="1440" height="900" loading="lazy">
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <div class="footer__brand">cinetta</div>
+        <p class="footer__tagline">あなただけの小さな映画館。</p>
+        <p class="footer__note">セルフホスト、プライバシー第一。テレメトリもアカウントもサブスクリプションもありません。</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="./">クイックスタート</a>
+        <a href="https://github.com/zoramedia/Cinetta" rel="noopener">GitHub</a>
+        <a href="https://hub.docker.com/r/pengnanke/cinetta" rel="noopener">Docker Hub</a>
+        <a href="https://github.com/zoramedia/Cinetta-wiki" rel="noopener">Cinetta Wiki</a>
+      </nav>
+      <div class="langs" aria-label="Language"><a href="../../en/guide/" lang="en">English</a><a href="../../zh-CN/guide/" lang="zh-CN">简体中文</a><a href="../../ja/guide/" class="current" aria-current="page" lang="ja">日本語</a><a href="../../es/guide/" lang="es">Español</a><a href="../../fr/guide/" lang="fr">Français</a><a href="../../de/guide/" lang="de">Deutsch</a></div>
+    </div>
+    <div class="wrap footer__legal">MIT License · Cinetta 2026</div>
+  </footer>
+</body>
+</html>
