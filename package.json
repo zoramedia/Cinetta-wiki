@@ -1,0 +1,13 @@
+{
+  "name": "cinetta-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The multilingual home and quick-start guide for Cinetta — your own little cinema.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
