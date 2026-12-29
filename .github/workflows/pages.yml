@@ -1,4 +1,4 @@
-name: Deploy wiki to GitHub Pages
+name: Build wiki and publish gh-pages
 
 on:
   push:
@@ -8,15 +8,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: wiki-publish
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,19 +25,18 @@ jobs:
         run: node scripts/build.mjs
         env:
           APP_URL: http://192.168.3.88:3100/
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish built site to gh-pages
+        env:
+          PAGES_PUSH_TOKEN: ${{ secrets.PAGES_PUSH_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "Cinetta Bot"
+          git config --global user.email "zoramedia@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add --detach /tmp/wiki-pages origin/gh-pages
+          find /tmp/wiki-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. /tmp/wiki-pages/
+          cd /tmp/wiki-pages
+          git add -A
+          git commit -m "Publish wiki from ${GITHUB_SHA}" || echo "No content changes to publish"
+          git push "https://x-access-token:${PAGES_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages
