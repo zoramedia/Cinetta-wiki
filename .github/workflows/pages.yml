@@ -28,6 +28,8 @@ jobs:
         env:
           APP_URL: http://192.168.3.88:3100/
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
