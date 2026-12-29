@@ -83,6 +83,14 @@ volumes:
           
         </div>
       </section>
+      <section class="guide-step" id="step-4">
+        <div class="guide-step__num">04</div>
+        <div class="guide-step__body">
+          <h2>任意：S3 や WebDAV ストレージを追加</h2>
+          <p>映画をクラウドに置いていますか？設定 → リモートライブラリ を開き、S3 互換バケットまたは WebDAV サーバーを追加します。Cinetta は同じライブラリにスキャンし、レンジリクエストで動画を配信します。</p><p>AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList に対応します。Google Drive、Dropbox、OneDrive は <code>rclone serve webdav</code> で WebDAV として公開し、その URL を入力してください。認証情報はローカルデータベースに保存され、API から返されることはありません。</p>
+          
+        </div>
+      </section>
         <section class="guide-block" id="environment">
           <h2>環境変数</h2>
           <p>docker-compose.yml またはシェルで設定します。</p>
@@ -110,7 +118,7 @@ volumes:
         <li>Cinetta はライブラリを書き換えません。プロフィールやウォッチリスト、進捗を残すには `cinetta-data` ボリュームをバックアップしましょう。</li>
         <li>ブラウザで最も確実なのは MP4（H.264/AAC）です。MKV、HEVC、一部の音声トラックはブラウザのコーデック次第です。</li>
         <li>自宅ネットワークの外から使うなら Cinetta を HTTPS の背後に置き、CINETTA_COOKIE_SECURE=1 を設定してください。</li>
-        <li>ロードマップ：トランスコード、より豊かなメタデータ、ネイティブのテレビ・モバイルアプリ、クラウドドライブ連携。</li>
+        <li>S3 互換ストレージと WebDAV は現在利用可能です。Google Drive、Dropbox、OneDrive のネイティブ連携、トランスコード、より豊かなメタデータ、ネイティブのテレビ・モバイルアプリはロードマップです。</li>
           </ul>
         </section>
         <section class="guide-block guide-help">

@@ -83,6 +83,14 @@ volumes:
           
         </div>
       </section>
+      <section class="guide-step" id="step-4">
+        <div class="guide-step__num">04</div>
+        <div class="guide-step__body">
+          <h2>Optional: S3- oder WebDAV-Speicher hinzufügen</h2>
+          <p>Deine Filme liegen schon in der Cloud? Öffne Einstellungen → Remote-Bibliotheken und füge einen S3-kompatiblen Bucket oder einen WebDAV-Server hinzu. Cinetta scannt ihn in dieselbe Bibliothek und streamt Videos per Range-Request.</p><p>Funktioniert mit AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist und OpenList. Google Drive, Dropbox oder OneDrive kannst du mit <code>rclone serve webdav</code> als WebDAV bereitstellen und diese URL eintragen. Zugangsdaten bleiben in der lokalen Datenbank und werden nie von der API zurückgegeben.</p>
+          
+        </div>
+      </section>
         <section class="guide-block" id="environment">
           <h2>Umgebungsvariablen</h2>
           <p>Setze sie in der docker-compose.yml oder in deiner Shell.</p>
@@ -110,7 +118,7 @@ volumes:
         <li>Cinetta verändert nie deine Bibliothek. Sichere das Volume `cinetta-data`, um Profile, Merklisten und Fortschritt zu behalten.</li>
         <li>MP4 mit H.264/AAC ist in Browsern am zuverlässigsten. MKV, HEVC und manche Tonspuren hängen von den Codecs deines Browsers ab.</li>
         <li>Wenn du Cinetta außerhalb deines Heimnetzes öffnest, stell es hinter HTTPS und setze CINETTA_COOKIE_SECURE=1.</li>
-        <li>Auf der Roadmap: Transkodierung, reichere Metadaten, native TV- und Handy-Apps, Cloud-Speicher-Anbindungen.</li>
+        <li>S3-kompatibler und WebDAV-Speicher funktionieren bereits; native Connectors für Google Drive, Dropbox und OneDrive sowie Transkodierung, reichere Metadaten und native TV-/Handy-Apps stehen noch auf der Roadmap.</li>
           </ul>
         </section>
         <section class="guide-block guide-help">

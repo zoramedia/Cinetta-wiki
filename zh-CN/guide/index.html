@@ -83,6 +83,14 @@ volumes:
           
         </div>
       </section>
+      <section class="guide-step" id="step-4">
+        <div class="guide-step__num">04</div>
+        <div class="guide-step__body">
+          <h2>可选：接入 S3 或 WebDAV 存储</h2>
+          <p>影片已经放在云存储里？打开 设置 → 远程片库，添加 S3 兼容存储桶或 WebDAV 服务器。Cinetta 会把它扫描进同一个片库，并用分段请求播放视频。</p><p>支持 AWS S3、Cloudflare R2、Backblaze B2、Wasabi、DigitalOcean Spaces、MinIO、Nextcloud、ownCloud、Seafile、Alist、OpenList。Google Drive、Dropbox 或 OneDrive 可以先用 <code>rclone serve webdav</code> 暴露成 WebDAV，再填入地址。存储凭据只保存在本地数据库，接口不会返回。</p>
+          
+        </div>
+      </section>
         <section class="guide-block" id="environment">
           <h2>环境变量</h2>
           <p>在 docker-compose.yml 或终端环境里设置这些变量。</p>
@@ -110,7 +118,7 @@ volumes:
         <li>Cinetta 从不修改你的片库。记得备份 `cinetta-data` 卷，以保留成员档案、想看清单和观看进度。</li>
         <li>浏览器里最稳妥的格式是 MP4（H.264/AAC）。MKV、HEVC 以及部分音轨能否播放，取决于浏览器的解码能力。</li>
         <li>如果要在家庭网络之外访问，请把 Cinetta 放在 HTTPS 后面，并设置 CINETTA_COOKIE_SECURE=1。</li>
-        <li>路线图：转码、更丰富的元数据、原生电视与手机外壳、云盘连接器。</li>
+        <li>S3 兼容存储与 WebDAV 存储现已可用；原生 Google Drive、Dropbox、OneDrive 连接器，以及转码、更丰富的元数据、原生电视与手机外壳仍在路线图上。</li>
           </ul>
         </section>
         <section class="guide-block guide-help">

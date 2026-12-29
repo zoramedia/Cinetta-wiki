@@ -83,6 +83,14 @@ volumes:
           
         </div>
       </section>
+      <section class="guide-step" id="step-4">
+        <div class="guide-step__num">04</div>
+        <div class="guide-step__body">
+          <h2>Facultatif : ajouter du stockage S3 ou WebDAV</h2>
+          <p>Vous gardez déjà vos films dans le cloud ? Ouvrez Réglages → Bibliothèques distantes et ajoutez un bucket compatible S3 ou un serveur WebDAV. Cinetta l'analyse dans la même bibliothèque et diffuse la vidéo par requêtes de plage.</p><p>Compatible avec AWS S3, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO, Nextcloud, ownCloud, Seafile, Alist et OpenList. Pour Google Drive, Dropbox ou OneDrive, exposez-le avec <code>rclone serve webdav</code> et saisissez cette URL. Les identifiants restent dans la base locale et ne sont jamais renvoyés par l'API.</p>
+          
+        </div>
+      </section>
         <section class="guide-block" id="environment">
           <h2>Variables d'environnement</h2>
           <p>À définir dans docker-compose.yml ou dans votre shell.</p>
@@ -110,7 +118,7 @@ volumes:
         <li>Cinetta ne modifie jamais votre bibliothèque. Sauvegardez le volume `cinetta-data` pour conserver profils, listes et progression.</li>
         <li>Le MP4 H.264/AAC est le format le plus fiable dans les navigateurs. MKV, HEVC et certaines pistes audio dépendent des codecs du navigateur.</li>
         <li>Si vous ouvrez Cinetta hors de votre réseau domestique, placez-le derrière HTTPS et définissez CINETTA_COOKIE_SECURE=1.</li>
-        <li>Sur la feuille de route : transcodage, métadonnées plus riches, applications natives TV et mobile, connecteurs cloud.</li>
+        <li>Le stockage compatible S3 et WebDAV est disponible dès aujourd'hui ; les connecteurs natifs pour Google Drive, Dropbox et OneDrive, ainsi que le transcodage, des métadonnées plus riches et des applications natives TV/mobile, sont encore sur la feuille de route.</li>
           </ul>
         </section>
         <section class="guide-block guide-help">
